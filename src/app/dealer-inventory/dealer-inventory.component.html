@@ -1,0 +1,29 @@
+<h1>Current Inventory</h1>
+
+<app-vehicle-form-reactive (on-submit)="addVehicle($event)"></app-vehicle-form-reactive>
+
+@for (car of inventory; track car.VIN) {
+<div [class.featured-item]="car.featured">
+  <h3>{{car.year}} {{car.make}}, {{car.model}}</h3>
+  <p class="gallery">
+    @if(car.photos.length > 0){
+    <app-photo-gallery [photos]="car.photos" (on-navigate)="handlePhotoNavigation($event, car)"></app-photo-gallery>
+    }
+  </p>
+  @if (car.featured) {
+  <p>Featured car of the month!</p>
+  }
+  <p>VIN: {{car.VIN}}</p>
+  <p>{{car.mileage | number}} Miles, {{car.price | currency: 'USD':'symbol'}}</p>
+  @if(vehicleToEdit == car) {
+  <app-vehicle-form-reactive [vehicle]="car" (on-submit)="commitEdit($event)">
+  </app-vehicle-form-reactive>
+  }
+  <p>
+    <button (click)="deleteVehicle(car)">Delete</button>
+    <button (click)="beginEditing(car)">Edit</button>
+  </p>
+</div>
+} @empty {
+<p>There are currently no cars in inventory.</p>
+}
